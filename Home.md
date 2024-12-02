@@ -40,7 +40,7 @@ First I will talk about the modify function. I used it to modify the existing tr
 Once you've done this, the checkpoints will work correctly with most times (e.g. SharpTimer).
 ![11_28_24_20-29_Source2Viewer_FzQ0Gd494v](https://github.com/user-attachments/assets/3df632d3-d298-41ac-9cdf-abaafcc589de)
 
-## **Missing floor triggers:**
+## **Missing floor triggers**
 This process is a lot more tedious. For this you will want to tick the trigger_teleport box, and in my screenshot you will see that there is an orange box below the start area. This is what teleports the player back to spawn when they touch it. As you can see, there is an area after it where this trigger is missing. What I have done is used the add function to create new floor triggers.
 
 What I did was re-use the model entity of the already existing trigger near it, as it's a similar size and orientation. The name of it is maps\surf_aircontrol_ksf\entities\s2_start_2_14936.vmdl which you can find by double clicking on it. While moving around in S2V, you can use the getpos button to find the coordinates of where you're at. Knowing this, you can do a little math to figure out where you need to place your missing floor trigger, aka the origin. I repeatedly re-used these existing entities from the map and pasted them in the areas that were missing triggers, there were 2 areas like this on this map.
@@ -65,7 +65,7 @@ I've found the plugin [cs2-glowing-entities](https://github.com/exkludera/cs2-gl
 
 ![Ldr5X13xdg](https://github.com/user-attachments/assets/807cc630-0eef-4705-a762-8f3eff563af7)
 
-## **Team select:**
+## **Team Select**
 You will notice on some maps there is an empty team select screen, as the porter didn't add one. To fix this, refer to the very bottom of the jsonc file, where I have added the classname "team_select". Again, use the getpos button to decide where you want to place this. Here's an example:
 ```
 "add": [
