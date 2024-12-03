@@ -37,7 +37,8 @@ First I will talk about the modify function. I used it to modify the existing tr
 ]
 ```
 
-Once you've done this, the checkpoints will work correctly with most times (e.g. SharpTimer).
+Once you've done this, the checkpoints will work correctly with most timers (e.g. SharpTimer).
+
 ![11_28_24_20-29_Source2Viewer_FzQ0Gd494v](https://github.com/user-attachments/assets/3df632d3-d298-41ac-9cdf-abaafcc589de)
 
 ## **Missing floor triggers**
