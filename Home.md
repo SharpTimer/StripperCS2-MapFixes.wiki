@@ -81,7 +81,15 @@ You will notice on some maps there is an empty team select screen, as the porter
 ]
 ```
 
-
-
-
+## **Missing Weapons**
+Some maps settings cause the player to not spawn in with a starting pistol/knife. This can be fixed with the following filter:
+```
+{
+    "filter": [
+        {
+            "classname": "game_player_equip"
+        }
+    ],
+}
+```
 [default_ents.jsonc](https://github.com/user-attachments/files/17963996/default_ents.jsonc)
