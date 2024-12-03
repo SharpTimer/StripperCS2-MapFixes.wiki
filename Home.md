@@ -3,7 +3,7 @@ I wanted to give people an example of how you can make use of [StripperCS2](http
 
 The file path that this would go in would be addons/StripperCS2/maps/surf_aircontrol_ksf/[default_ents.jsonc](https://github.com/user-attachments/files/17963996/default_ents.jsonc)
 
-## **Fixing checkpoints/stages**
+## **Fixing Checkpoints or Stages**
 First I will talk about the modify function. I used it to modify the existing trigger_multiple entities. You can look these up using [Source2Viewer](https://valveresourceformat.github.io/). You will want to go to the vpk file, eg C:\Program Files (x86)\Steam\steamapps\workshop\content\730\3230699916\3230699916.vpk and open it. Once opened in S2V, go to the maps folder, open surf_aircontrol_ksf.vpk and once in that vpk file you will open surf_aircontrol_ksf.vmap_c. You can now move around in the map. In the settings on the left hand side, tick the trigger_multiple box which will allow you to see the orange boxes that are in my screenshot. These are the checkpoints that have been labeled incorrectly as stages. What I did was rename the start zone from s1_start to map_start, and renamed the first checkpoint from s2_start to map_cp1, and did this for all the other incorrect checkpoints. I also changed the spawnflags key from 1 to 4097 so that it matches the map_start trigger, and deleted the filtername key as those aren't necessary for checkpoints.
 ```
 "modify": [
@@ -41,10 +41,11 @@ Once you've done this, the checkpoints will work correctly with most timers (e.g
 
 ![11_28_24_20-29_Source2Viewer_FzQ0Gd494v](https://github.com/user-attachments/assets/3df632d3-d298-41ac-9cdf-abaafcc589de)
 
-## **Missing floor triggers**
-This process is a lot more tedious. For this you will want to tick the trigger_teleport box, and in my screenshot you will see that there is an orange box below the start area. This is what teleports the player back to spawn when they touch it. As you can see, there is an area after it where this trigger is missing. What I have done is used the add function to create new floor triggers.
+## **Missing Floor Triggers**
+This process is a lot more tedious. For this you will want to tick the trigger_teleport box, and in my screenshot you will see that there is an orange box below the start area. This is what teleports the player back to spawn when they touch it. As you can see, there is an area after it where this trigger is missing. What I have done is used the `add` function to create new floor triggers.
 
-What I did was re-use the model entity of the already existing trigger near it, as it's a similar size and orientation. The name of it is maps\surf_aircontrol_ksf\entities\s2_start_2_14936.vmdl which you can find by double clicking on it. While moving around in S2V, you can use the getpos button to find the coordinates of where you're at. Knowing this, you can do a little math to figure out where you need to place your missing floor trigger, aka the origin. I repeatedly re-used these existing entities from the map and pasted them in the areas that were missing triggers, there were 2 areas like this on this map.
+You can re-use the model entity of an already existing trigger, in this case the one next to it is a similar size and orientation. The name of it is maps\surf_aircontrol_ksf\entities\s2_start_2_14936.vmdl which you can find by double clicking on the trigger. While moving around in S2V, you can use the `getpos` button to find the coordinates of where you're at. Knowing this, you can do a little math to figure out where you need to place your missing floor trigger, aka the `origin`. I repeatedly re-used these existing entities from the map and pasted them in the areas that were missing triggers, there were 2 areas like this on this map. 
+Here is an example of adding a trigger:
 ```
 "add": [
 	{
@@ -67,7 +68,7 @@ I've found the plugin [cs2-glowing-entities](https://github.com/exkludera/cs2-gl
 ![Ldr5X13xdg](https://github.com/user-attachments/assets/807cc630-0eef-4705-a762-8f3eff563af7)
 
 ## **Team Select**
-You will notice on some maps there is an empty team select screen, as the porter didn't add one. To fix this, refer to the very bottom of the jsonc file, where I have added the classname "team_select". Again, use the getpos button to decide where you want to place this. Here's an example:
+You will notice on some maps there is an empty team select screen, as the porter didn't add one. To fix this, use the following `add`, where I have added the classname "team_select". Again, use the getpos button to decide where you want to place this. Here's an example:
 ```
 "add": [
 	{
@@ -82,7 +83,7 @@ You will notice on some maps there is an empty team select screen, as the porter
 ```
 
 ## **Missing Weapons**
-Some maps settings cause the player to not spawn in with a starting pistol/knife. This can be fixed with the following filter:
+Some maps settings cause the player to not spawn in with a starting pistol/knife. This can be fixed with the following `filter`:
 ```
 {
     "filter": [
